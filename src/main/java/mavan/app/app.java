@@ -1,7 +1,49 @@
 package mavan.app;
 
+import java.util.Scanner;
+
 public class app {
     public static void main(String[] args) {
-        System.out.println("Hello, Maven Project!");
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== Simple Calculator ===");
+        System.out.print("Enter first number: ");
+        double num1 = sc.nextDouble();
+
+        System.out.print("Enter second number: ");
+        double num2 = sc.nextDouble();
+
+        System.out.println("Choose operation (+, -, *, /): ");
+        char op = sc.next().charAt(0);
+
+        double result = 0;
+
+        switch (op) {
+            case '+':
+                result = num1 + num2;
+                break;
+            case '-':
+                result = num1 - num2;
+                break;
+            case '*':
+                result = num1 * num2;
+                break;
+            case '/':
+                if (num2 != 0) {
+                    result = num1 / num2;
+                } else {
+                    System.out.println("Error: Division by zero!");
+                    sc.close();
+                    return;
+                }
+                break;
+            default:
+                System.out.println("Invalid operator!");
+                sc.close();
+                return;
+        }
+
+        System.out.println("Result: " + result);
+        sc.close();
     }
 }
